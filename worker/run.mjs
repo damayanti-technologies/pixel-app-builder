@@ -1,7 +1,15 @@
 import { generateProject } from "./project.mjs";
 import { db, root } from "../service/store.mjs";
 import { execFileSync } from "node:child_process";
-import { mkdtemp, rm, rename, stat } from "node:fs/promises";
+import {
+  mkdir,
+  readFile,
+  writeFile,
+  mkdtemp,
+  rm,
+  rename,
+  stat,
+} from "node:fs/promises";
 import { join } from "node:path";
 import { randomBytes } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
@@ -11,7 +19,8 @@ const set = (id, state) =>
 async function build(j) {
   const dir = await mkdtemp(join(root, "tmp-")),
     project = join(dir, "project"),
-    pwd = randomBytes(32).toString("hex");
+    keyRoot = process.env.KEY_DIR || join(root, "keys");
+  let pwd;
   const run = (exe, args) =>
     execFileSync(exe, args, {
       cwd: dir,
@@ -20,7 +29,7 @@ async function build(j) {
       stdio: ["ignore", "pipe", "pipe"],
     });
   try {
-    const { images, ...c } = JSON.parse(j.details);
+    const { images, version = 1, ...c } = JSON.parse(j.details);
     await generateProject(
       project,
       {
@@ -46,7 +55,7 @@ async function build(j) {
             fullScreen: false,
           },
         },
-        version: 1,
+        version,
         slots: Object.keys(images),
       },
       (k) => Buffer.from(images[k], "base64"),
@@ -61,26 +70,41 @@ async function build(j) {
     ]);
     set(j.id, "Verifying APK");
     const apk = join(dir, "signed.apk"),
-      key = join(dir, "key.jks");
-    run(join(process.env.JAVA_HOME, "bin/keytool"), [
-      "-genkeypair",
-      "-keystore",
-      key,
-      "-storepass:env",
-      "PIXEL_KEY_PASS",
-      "-keypass:env",
-      "PIXEL_KEY_PASS",
-      "-alias",
-      "release",
-      "-keyalg",
-      "RSA",
-      "-keysize",
-      "3072",
-      "-validity",
-      "10000",
-      "-dname",
-      "CN=Pixel Build",
-    ]);
+      keyDir = join(keyRoot, c.packageId),
+      key = join(keyDir, "release.jks");
+    await mkdir(keyRoot, { recursive: true, mode: 0o700 });
+    try {
+      pwd = await readFile(join(keyDir, "pass"), "utf8");
+    } catch (e) {
+      if (e.code !== "ENOENT") throw e;
+      const stage = await mkdtemp(join(keyRoot, "pending-"));
+      try {
+        pwd = randomBytes(32).toString("hex");
+        await writeFile(join(stage, "pass"), pwd, { mode: 0o600 });
+        run(join(process.env.JAVA_HOME, "bin/keytool"), [
+          "-genkeypair",
+          "-keystore",
+          join(stage, "release.jks"),
+          "-storepass:env",
+          "PIXEL_KEY_PASS",
+          "-keypass:env",
+          "PIXEL_KEY_PASS",
+          "-alias",
+          "release",
+          "-keyalg",
+          "RSA",
+          "-keysize",
+          "3072",
+          "-validity",
+          "10000",
+          "-dname",
+          "CN=Pixel Build",
+        ]);
+        await rename(stage, keyDir);
+      } finally {
+        await rm(stage, { recursive: true, force: true });
+      }
+    }
     run(join(tools, "apksigner"), [
       "sign",
       "--ks",

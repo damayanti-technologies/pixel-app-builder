@@ -1,3 +1,6 @@
+import { promisify } from "node:util";
+import { execFile } from "node:child_process";
+const curl = promisify(execFile);
 import { lookup } from "node:dns/promises";
 import http from "node:http";
 import https from "node:https";
@@ -15,6 +18,38 @@ async function readPage(url, signal, userAgent = "Pixel App Builder") {
   const addresses = await lookup(url.hostname, { family: 4, all: true });
   if (!addresses.length || addresses.some((a) => !publicAddress(a.address)))
     throw Error("Blocked destination");
+  if (process.env.PIXEL_USE_EGRESS_PROXY === "true") {
+    const { stdout } = await curl(
+      "curl",
+      [
+        "-q",
+        "--silent",
+        "--show-error",
+        "--max-time",
+        "6",
+        "--max-filesize",
+        "2097152",
+        "--proto",
+        "=https",
+        "--connect-to",
+        url.hostname + ":443:" + addresses[0].address + ":443",
+        "--write-out",
+        "\n%{response_code}\n%{content_type}\n%{redirect_url}",
+        "--",
+        url.href,
+      ],
+      { signal, maxBuffer: 2200000 },
+    );
+    const lines = stdout.split("\n"),
+      location = lines.pop(),
+      type = lines.pop(),
+      status = Number(lines.pop());
+    return {
+      status,
+      headers: { "content-type": type, location },
+      html: lines.join("\n"),
+    };
+  }
   signal.throwIfAborted();
   // Connect to the checked address; preserve the original Host header and TLS hostname.
   const request = url.protocol === "https:" ? https.request : http.request;

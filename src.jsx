@@ -45,7 +45,7 @@ function Button({ to, children, secondary }) {
 const faqs = [
   [
     "How do I convert my website into an Android app?",
-    "Enter your HTTPS website, choose an app name and package ID, then start the APK build.",
+    "Enter your HTTPS website and select Generate APK. Download the APK when the build finishes.",
   ],
   [
     "Do I need an existing website?",
@@ -61,7 +61,7 @@ const faqs = [
   ],
   [
     "Can I use my own application icon?",
-    "Yes. Upload a PNG under 2 MiB, or use the default icon.",
+    "Automatic builds use the default app icon.",
   ],
   [
     "Will the app work without an internet connection?",
@@ -138,7 +138,7 @@ function Home() {
             [
               "Website to APK",
               "Already have a website? Turn it into an Android application.",
-              "Enter your URL, customize the app details, generate your APK and download it.",
+              "Enter your URL, generate your APK and download it.",
               "Create APK",
               "build",
             ],
@@ -163,7 +163,7 @@ function Home() {
         <h2>How it works</h2>
         <ol className="steps">
           <li>Enter your website URL</li>
-          <li>Choose your app details</li>
+          <li>Generate your Android app</li>
           <li>Build and download your APK</li>
         </ol>
       </section>
@@ -258,24 +258,10 @@ function Custom() {
     </section>
   );
 }
-async function png(file) {
-  if (!file?.size) return undefined;
-  if (file.size > 2097152 || file.type !== "image/png")
-    throw Error("Choose a PNG under 2 MiB.");
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(r.result.split(",")[1]);
-    r.onerror = reject;
-    r.readAsDataURL(file);
-  });
-}
 function Builder() {
   const [url, U] = useState(""),
-    [step, S] = useState(1),
     [msg, M] = useState(""),
     [busy, B] = useState(false),
-    [pkg, P] = useState(""),
-    [manual, A] = useState(false),
     [job, J] = useState(null),
     [result, R] = useState(null);
   useEffect(() => {
@@ -308,45 +294,25 @@ function Builder() {
   }, [job]);
   return (
     <section className="panel">
-      <h1>Website to APK</h1>
-      <p>
-        {step === 1
-          ? "Start with the public HTTPS address of your website."
-          : step === 2
-            ? "Choose how your Android app appears on a device."
-            : "Keep this tab open to download your app."}
-      </p>
+      <h1>Turn Your Website Into an Android App</h1>
       {!api && (
         <p className="notice">
-          Online APK generation is awaiting connection to the build server.
+          Public APK generation is awaiting deployment of the Android build
+          service.
         </p>
       )}
-      {step < 3 && (
+      {!job && (
         <form
           onSubmit={async (e) => {
             e.preventDefault();
-            const f = new FormData(e.currentTarget);
             B(true);
             M("");
             try {
-              if (step === 1) {
-                if (new URL(url).protocol !== "https:")
-                  throw Error("Use an HTTPS website URL.");
-                await post("/validate", { url });
-                S(2);
-              } else {
-                const j = await post("/jobs", {
-                  url,
-                  name: f.get("name"),
-                  packageId: pkg,
-                  icon: await png(f.get("icon")),
-                  splash: await png(f.get("splash")),
-                });
-                J(j);
-                S(3);
-              }
-            } catch (x) {
-              M(x.message);
+              if (new URL(url).protocol !== "https:")
+                throw Error("Enter an HTTPS website URL.");
+              J(await post("/jobs", { url }));
+            } catch (error) {
+              M(error.message);
             } finally {
               B(false);
             }
@@ -357,52 +323,10 @@ function Builder() {
             type="url"
             placeholder="https://example.com"
             value={url}
-            readOnly={step === 2}
             onChange={(e) => U(e.target.value)}
           />
-          {step === 2 && (
-            <>
-              <button className="light" type="button" onClick={() => S(1)}>
-                Change website
-              </button>
-              <Field
-                label="Application Name"
-                name="name"
-                maxLength="50"
-                onChange={(e) => {
-                  if (!manual)
-                    P(
-                      "com.pixel.app" +
-                        e.target.value.toLowerCase().replace(/[^a-z0-9]/g, ""),
-                    );
-                }}
-              />
-              <Field
-                label="Package ID"
-                value={pkg}
-                onChange={(e) => {
-                  A(true);
-                  P(e.target.value);
-                }}
-              />
-              <Field
-                required={false}
-                label="Application icon (optional PNG)"
-                type="file"
-                name="icon"
-                accept="image/png"
-              />
-              <Field
-                required={false}
-                label="Splash screen (optional PNG)"
-                type="file"
-                name="splash"
-                accept="image/png"
-              />
-            </>
-          )}
           <button disabled={busy}>
-            {busy ? "Working…" : step === 1 ? "Check website" : "Build APK"}
+            {busy ? "Validating website…" : "Generate APK"}
           </button>
         </form>
       )}
@@ -449,7 +373,6 @@ function Builder() {
               onClick={() => {
                 J(null);
                 R(null);
-                S(1);
               }}
             >
               Edit and retry
