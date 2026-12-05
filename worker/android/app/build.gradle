@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+def identity = new groovy.json.JsonSlurper().parse(file('identity.json'))
+android {
+    namespace 'io.appdock.shell'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId identity.packageId
+        minSdk 26
+        targetSdk 36
+        versionCode identity.version as int
+        versionName "1." + identity.version
+    }
+    buildTypes { release { minifyEnabled false; debuggable false } }
+}

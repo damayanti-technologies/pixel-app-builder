@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      function owner() { return request.auth != null && request.auth.uid == uid; }
+      allow get: if owner();
+      allow update: if owner()
+        && resource.data.accountStatus == 'active'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fullName', 'updatedAt'])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.fullName.matches('.*[^\\s].*')
+        && request.resource.data.updatedAt == request.time;
+    }
+    // The authenticated API owns applications, package reservations, deletion markers and builds.
+    // All other client operations are denied by default.
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@appdock/contracts",
+  "private": true,
+  "type": "module",
+  "types": "./index.ts",
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.ts"
+    },
+    "./settings": {
+      "types": "./settings.ts",
+      "default": "./dist/settings.js"
+    },
+    "./quality": {
+      "types": "./quality.ts",
+      "default": "./dist/quality.js"
+    }
+  }
+}
