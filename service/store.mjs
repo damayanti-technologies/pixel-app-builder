@@ -1,0 +1,11 @@
+import { DatabaseSync } from "node:sqlite";
+import { mkdirSync, chmodSync } from "node:fs";
+import { resolve } from "node:path";
+export const root = resolve(process.env.DATA_DIR || "data");
+process.umask(0o077);
+mkdirSync(root, { recursive: true });
+chmodSync(root, 0o700);
+export const db = new DatabaseSync(resolve(root, "jobs.sqlite"));
+db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;
+CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,token TEXT,package TEXT UNIQUE,details TEXT,state TEXT,expires INTEGER,size INTEGER);
+CREATE TABLE IF NOT EXISTS limits(ip TEXT PRIMARY KEY,n INTEGER,expires INTEGER);`);

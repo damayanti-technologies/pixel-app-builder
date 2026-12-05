@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    16px/1.6 system-ui,
+    sans-serif;
+  background: #faf8ff;
+  color: #282331;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px max(5vw, calc((100vw - 1220px) / 2));
+  background: white;
+  border-bottom: 1px solid #e8e3ef;
+}
+header nav {
+  display: flex;
+  gap: 20px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+nav a:hover,
+summary:hover {
+  color: #7042b3;
+}
+.brand {
+  font-weight: 800;
+  letter-spacing: -1px;
+  font-size: 22px;
+  white-space: nowrap;
+}
+.brand i {
+  font-size: 28px;
+  color: #7146c3;
+}
+main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 0 4vw;
+}
+section {
+  padding: 42px 0;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: 70px 0;
+}
+.hero p:not(.eyebrow) {
+  max-width: 38em;
+  margin: 22px 0 28px;
+}
+.eyebrow,
+.photo span {
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: #7042a7;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 0 0 0.45em;
+}
+h1 {
+  font-size: clamp(2.8rem, 5vw, 5rem);
+}
+h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+h3 {
+  font-size: 1.7rem;
+}
+em {
+  color: #7146bd;
+  font-style: normal;
+}
+p {
+  color: #554f60;
+}
+.btn,
+button {
+  display: inline-block;
+  border: 1px solid #6243a8;
+  border-radius: 12px;
+  background: #6941ae;
+  color: white;
+  padding: 12px 18px;
+  font: 600 15px system-ui;
+  cursor: pointer;
+  margin: 3px 0;
+}
+.light {
+  background: white;
+  color: #493566;
+  border-color: #d7cee4;
+}
+.demo {
+  position: relative;
+  aspect-ratio: 1.3;
+  background: radial-gradient(ellipse at top left, #ede5fc, #d9caef);
+  border-radius: 30px;
+  border: 1px solid #d7c7e9;
+  overflow: hidden;
+}
+.desk,
+.phone {
+  position: absolute;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 14px 35px #39244d33;
+}
+.desk {
+  width: 68%;
+  height: 62%;
+  top: 15%;
+  left: 7%;
+  border-radius: 12px;
+}
+.phone {
+  width: 30%;
+  height: 64%;
+  right: 7%;
+  top: 23%;
+  border: 5px solid #282230;
+  border-radius: 24px;
+}
+.photo {
+  height: 85%;
+  background:
+    linear-gradient(0deg, #10202099, transparent),
+    url("./public/alpine.webp") center/cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 9%;
+}
+.phone .photo {
+  height: 65%;
+}
+.photo span {
+  color: white;
+  font-size: clamp(7px, 0.7vw, 12px);
+}
+.photo strong {
+  font: 600 clamp(20px, 3.7vw, 63px)/0.95 Georgia;
+}
+.phone strong {
+  font-size: clamp(16px, 2vw, 32px);
+}
+.demo small,
+.phone b {
+  display: block;
+  font-size: clamp(8px, 0.8vw, 13px);
+  padding: 4%;
+}
+.caption {
+  position: absolute;
+  bottom: 5%;
+  left: 8%;
+  font-weight: 650;
+}
+.cards,
+.steps {
+  display: flex;
+  gap: 22px;
+}
+.cards article,
+.panel,
+details,
+.steps li {
+  background: white;
+  border: 1px solid #ddd5e8;
+  border-radius: 18px;
+  padding: 28px;
+}
+.cards article,
+.steps li {
+  flex: 1;
+}
+.steps {
+  padding-left: 0;
+  list-style-position: inside;
+}
+.panel {
+  margin: 50px auto;
+  max-width: 680px;
+}
+.panel h1 {
+  font-size: 3rem;
+}
+label {
+  display: grid;
+  gap: 5px;
+  margin: 16px 0;
+  font-weight: 600;
+}
+input,
+textarea {
+  width: 100%;
+  background: #fcfaff;
+  color: inherit;
+  padding: 12px;
+  border: 1px solid #b6a8c7;
+  border-radius: 9px;
+  font: inherit;
+}
+textarea {
+  min-height: 100px;
+}
+details {
+  padding: 16px 22px;
+  margin: 8px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+footer {
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+button:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 880px) {
+  header {
+    flex-wrap: wrap;
+  }
+  header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px 0;
+    gap: 26px;
+  }
+  .demo {
+    max-width: 580px;
+    width: 100%;
+  }
+  .cards,
+  .steps {
+    flex-direction: column;
+  }
+  .panel {
+    margin: 24px auto;
+  }
+  .brand {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  button {
+    transition: background 0.2s;
+  }
+  .btn:hover,
+  button:hover {
+    filter: brightness(0.95);
+  }
+}
+.notice {
+  border-left: 3px solid #8760bf;
+  background: #f5effc;
+  padding: 12px 16px;
+}

@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { configSchema } from "@appdock/contracts/settings";
+
 export const template = fileURLToPath(new URL("./android", import.meta.url));
 function xml(s) {
   return s
@@ -36,7 +36,7 @@ async function image(bytes) {
   return im.png().toBuffer();
 }
 export async function generateProject(dir, job, getImage) {
-  const c = configSchema.parse(job.configuration);
+  const c = job.configuration;
   if (
     !c.websiteUrl.startsWith("https://") ||
     !Number.isSafeInteger(job.version) ||
@@ -60,7 +60,7 @@ export async function generateProject(dir, job, getImage) {
     `<resources><string name="app_name" formatted="false">${label(c.name)}</string><color name="primary">${c.theme.primary}</color><style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:colorAccent">@color/primary</item><item name="android:windowBackground">${c.splash.background}</item><item name="android:statusBarColor">${c.theme.statusBar}</item><item name="android:navigationBarColor">${c.theme.navigationBar}</item></style></resources>`,
   );
   const defaultIcon = await readFile(
-    new URL("../apps/web/public/favicon.png", import.meta.url),
+    new URL("../public/icon.png", import.meta.url),
   );
   try {
     const icon = await image(

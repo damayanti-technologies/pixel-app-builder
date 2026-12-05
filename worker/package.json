@@ -1,9 +1,0 @@
-{
-  "name": "@appdock/android-worker",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@appdock/contracts": "*",
-    "sharp": "^0.35.6"
-  }
-}
