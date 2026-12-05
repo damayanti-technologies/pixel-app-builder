@@ -17,7 +17,7 @@ async function start() {
   }
   const router = createBrowserRouter([
     { path: "*", element: <App auth={auth} /> },
-  ]);
+  ], { basename: import.meta.env.BASE_URL });
   root.render(<RouterProvider router={router} />);
 }
 start().catch(() =>

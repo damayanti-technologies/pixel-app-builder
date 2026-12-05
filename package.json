@@ -16,6 +16,7 @@
     "typecheck": "tsc -p apps/api --noEmit && tsc -p apps/web --noEmit && tsc -p packages/contracts",
     "test": "tsx --test tests/*.test.ts",
     "start": "npm start -w @appdock/api",
+    "build:pages": "node scripts/build-pages.mjs",
     "preview": "npm run preview -w @appdock/web",
     "pretest": "tsc -p packages/contracts",
     "worker": "node worker/worker.mjs",

@@ -1,6 +1,6 @@
 # AppDock
 
-[Open the public AppDock website](https://appdock-pixel-and-potential.boiledarena8.chatgpt.site) · [Google Play publishing preparation](docs/publishing.md)
+[Open the public AppDock website](https://damayanti-technologies.github.io/pixel-app-builder/) · [Google Play publishing preparation](docs/publishing.md)
 
 The public website includes the product tour and an interactive store listing preview. Run the customer API, Firebase services and Android workers for the authenticated dashboard and builds.
 
@@ -110,3 +110,7 @@ In a separate terminal run `FIREBASE_ENABLED=true npm start` after building with
 ## Current limitations
 
 Android builds require an explicitly configured worker. Payments and publishing automation are pending. Health reports API availability and local Admin SDK initialization mode. Firebase provisioning, rule deployment, live service permissions, hosting and future-stage functionality are pending.
+
+## GitHub Pages
+
+Run `npm ci` and `npm run build:pages` from the repository root. The public frontend is generated in `apps/web/dist`. The Pages source is the root of the `gh-pages` branch. Publish the contents of the built directory, including `.nojekyll`, to that branch.
