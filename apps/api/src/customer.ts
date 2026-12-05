@@ -1,3 +1,4 @@
+import { publishingRouter } from "./publishing.js";
 import { projectsRouter } from "./projects.js";
 import { buildRequests } from "./builds.js";
 import express from "express";
@@ -71,6 +72,7 @@ export function customerRouter(services: Services) {
   });
   if (!services) return router;
   const { database } = services;
+  router.use("/publishing", publishingRouter(services));
   router.use("/builds", buildRequests(services));
   router.use("/applications", projectsRouter(services));
   router.use(express.json({ limit: "4kb" }));

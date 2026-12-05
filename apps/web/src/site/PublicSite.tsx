@@ -5,7 +5,12 @@ import { Brand, Footer, Home } from "./Sections";
 import { sections } from "./content";
 import "./site.css";
 
+import { PublicPublishing, publicEdition } from "./PublishingGuide";
 const pages: Record<string, [string, string]> = {
+  "/publishing-guide": [
+    "Prepare your Play listing",
+    "Google Play publishing guide and listing preview.",
+  ],
   "/privacy": [
     "Privacy Policy",
     "The AppDock privacy policy will be published here when it is ready.",
@@ -47,20 +52,34 @@ function Header({ active, signedIn }: { active: string; signedIn: boolean }) {
               {label}
             </Link>
           ))}
-          {!signedIn && (
+          {!signedIn && !publicEdition && (
             <Link className="mobile-login" to="/login">
               Login
             </Link>
           )}
         </nav>
         <div className="nav-actions">
-          {!signedIn && (
+          {!signedIn && !publicEdition && (
             <Link className="login" to="/login">
               Login
             </Link>
           )}
-          <Link className="primary" to={signedIn ? "/dashboard" : "/signup"}>
-            {signedIn ? "Dashboard" : "Get Started"} <ArrowUpRight size={15} />
+          <Link
+            className="primary"
+            to={
+              publicEdition
+                ? "/publishing-guide"
+                : signedIn
+                  ? "/dashboard"
+                  : "/signup"
+            }
+          >
+            {publicEdition
+              ? "Publishing guide"
+              : signedIn
+                ? "Dashboard"
+                : "Get Started"}{" "}
+            <ArrowUpRight size={15} />
           </Link>
           <button
             className="hamburger"
@@ -136,6 +155,8 @@ export function PublicSite({ signedIn }: { signedIn: boolean }) {
       <main id="main-content" tabIndex={-1}>
         {isHome ? (
           <Home />
+        ) : path === "/publishing-guide" ? (
+          <PublicPublishing />
         ) : (
           <section className="wrap placeholder">
             <Brand />

@@ -1,5 +1,10 @@
 # AppDock
 
+[Open the public AppDock website](https://appdock-pixel-and-potential.boiledarena8.chatgpt.site) · [Google Play publishing preparation](docs/publishing.md)
+
+The public website includes the product tour and an interactive store listing preview. Run the customer API, Firebase services and Android workers for the authenticated dashboard and builds.
+
+
 AppDock is Pixel & Potential’s website-to-Android platform, developed under Damayanti Technologies, a division of Damayanti Crest. Stage 1 provides a runnable foundation with a responsive overview, searchable architecture reference, live API status, and a fallback route.
 
 ## Stage 6 quality control

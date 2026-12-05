@@ -1,3 +1,4 @@
+import { publicEdition } from "./PublishingGuide";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
@@ -30,8 +31,12 @@ export function Home() {
               without writing a single line of code.
             </p>
             <div className="actions">
-              <Link className="primary" to="/signup">
-                Create Your App <ArrowRight size={17} />
+              <Link
+                className="primary"
+                to={publicEdition ? "/publishing-guide" : "/signup"}
+              >
+                {publicEdition ? "Try the listing preview" : "Create Your App"}{" "}
+                <ArrowRight size={17} />
               </Link>
               <a className="secondary" href="#features">
                 Explore Features <ArrowDown size={16} />
@@ -45,7 +50,9 @@ export function Home() {
         <div className="wrap">
           <p className="kicker">How it works</p>
           <h2>From URL to Android.</h2>
-          <p className="lead">From website configuration to an Android release.</p>
+          <p className="lead">
+            From website configuration to an Android release.
+          </p>
           <ol className="steps">
             {steps.map(({ icon: Icon, title, text }, i) => (
               <li key={title}>
@@ -70,8 +77,13 @@ export function Home() {
             <Check size={17} />
             Available today{" "}
             <span>
-              Product guide, customer configuration editor, and{" "}
-              <Link to="/status">system status</Link>.
+              {publicEdition
+                ? "Product guide and interactive "
+                : "Product guide, customer configuration editor, and "}
+              <Link to={publicEdition ? "/publishing-guide" : "/status"}>
+                {publicEdition ? "store listing preview" : "system status"}
+              </Link>
+              .
             </span>
           </div>
           <h3 className="group-title">Configuration and build roadmap</h3>
@@ -216,6 +228,7 @@ const footGroups = [
   [
     "Support",
     ["FAQ", "/#faq"],
+    ["Publishing guide", "/publishing-guide"],
     ["System status", "/status"],
     ["Foundation workspace", "/workspace"],
   ],
@@ -236,11 +249,16 @@ export function Footer() {
           {footGroups.map(([group, ...items]) => (
             <div key={group}>
               <strong>{group}</strong>
-              {items.map(([label, url]) => (
-                <Link to={url} key={url}>
-                  {label}
-                </Link>
-              ))}
+              {items
+                .filter(
+                  ([, url]) =>
+                    !publicEdition || !["/workspace", "/status"].includes(url),
+                )
+                .map(([label, url]) => (
+                  <Link to={url} key={url}>
+                    {label}
+                  </Link>
+                ))}
             </div>
           ))}
         </div>

@@ -15,3 +15,7 @@ Profile IDs are Firebase Auth UIDs. Other document IDs correspond to the id fiel
 | subscriptions | Subscription ID, userId, plan, status and paymentReference | Look up by userId. Trusted payment events update the external reference and status. |
 
 The exact wire shapes and allowed states are in packages/contracts/index.ts. Add indexes when implementing the corresponding queries. Account status, build transitions and subscription status require backend authorization before live writes are introduced.
+
+## Publishing preparation
+
+Each owned application has at most one server-managed preparation document. The API checks revisions on drafts, assets and release decisions. [Publishing schema and workflow](publishing.md)

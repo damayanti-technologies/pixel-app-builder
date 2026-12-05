@@ -129,6 +129,11 @@ function Records({
                     <Link to={"/dashboard/applications/" + a.id}>
                       View details
                     </Link>
+                    <Link
+                      to={"/dashboard/applications/" + a.id + "/publishing"}
+                    >
+                      Publishing overview
+                    </Link>
                     <Link to={"/dashboard/applications/" + a.id + "/edit"}>
                       {a.status === "Draft"
                         ? "Continue setup"

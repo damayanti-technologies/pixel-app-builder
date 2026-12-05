@@ -17,6 +17,10 @@
     "./quality": {
       "types": "./quality.ts",
       "default": "./dist/quality.js"
+    },
+    "./publishing": {
+      "types": "./publishing.ts",
+      "default": "./dist/publishing.js"
     }
   }
 }

@@ -7,6 +7,7 @@ export async function customerRequest<T>(
     | "activity"
     | "builds"
     | `builds/${string}`
+    | `publishing/${string}`
     | `applications/${string}`,
   method = "GET",
   data?: object,

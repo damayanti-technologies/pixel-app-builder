@@ -348,6 +348,7 @@ export function projectsRouter({ database, bucket }: Services) {
         if (claim.get("applicationId") === id) tx.delete(claim.ref);
       }
       tx.set(deleted.doc(id), { deletedAt: FieldValue.serverTimestamp() });
+      tx.delete(database.collection("publishing").doc(id));
       tx.delete(ref);
     });
     res.json({ ok: true, data: null });

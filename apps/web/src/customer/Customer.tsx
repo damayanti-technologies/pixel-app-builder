@@ -1,3 +1,4 @@
+import { Publishing } from "./Publishing";
 import { useState, useEffect } from "react";
 
 import type { Auth, User as FirebaseUser } from "firebase/auth";
@@ -108,16 +109,22 @@ function PrivateArea({ user, page }: { user: FirebaseUser; page: string }) {
         <SignOut />
       </main>
     );
+  const publishing =
+    /^\/dashboard\/applications\/([a-zA-Z0-9_-]+)\/publishing(?:\/(listing|assets|privacy|checklist|downloads|guide))?$/.exec(
+      page,
+    );
   const projectRoute =
     /^\/dashboard\/applications\/([a-zA-Z0-9_-]+)(\/edit)?$/.exec(page);
   const buildRoute = /^\/dashboard\/builds\/([a-zA-Z0-9_-]+)$/.exec(page);
-  const title = buildRoute
-    ? "Build details"
-    : projectRoute
-      ? projectRoute[2]
-        ? "Edit configuration"
-        : "Application details"
-      : links.find(([url]) => url === page)?.[1];
+  const title = publishing
+    ? "Publishing preparation"
+    : buildRoute
+      ? "Build details"
+      : projectRoute
+        ? projectRoute[2]
+          ? "Edit configuration"
+          : "Application details"
+        : links.find(([url]) => url === page)?.[1];
   return (
     <div className="customer-shell">
       <a href="#customer-main" className="skip">
@@ -158,7 +165,14 @@ function PrivateArea({ user, page }: { user: FirebaseUser; page: string }) {
               Your applications and latest project activity.
             </p>
           )}
-          {buildRoute ? (
+          {publishing ? (
+            <Publishing
+              key={publishing[1]}
+              id={publishing[1]}
+              section={publishing[2] || "overview"}
+              user={user}
+            />
+          ) : buildRoute ? (
             <BuildDetails key={page} user={user} id={buildRoute[1]} />
           ) : page === "/dashboard/settings" ? (
             <SettingsPage profile={profile} user={user} onUpdate={setProfile} />

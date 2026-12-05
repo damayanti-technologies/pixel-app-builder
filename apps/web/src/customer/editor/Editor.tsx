@@ -211,6 +211,9 @@ function Form({
                 : "Edit configuration"}{" "}
               <ArrowRight size={16} />
             </Link>
+            <Link to={"/dashboard/applications/" + project.id + "/publishing"}>
+              Publishing overview
+            </Link>
             <Link to="/dashboard/applications">My Applications</Link>
           </div>
           {project.status === "Configuration Saved" && (
