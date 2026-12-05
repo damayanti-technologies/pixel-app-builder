@@ -6,7 +6,7 @@ Pixel & Potential, under Damayanti Technologies and Damayanti Crest, offers an a
 
 ## Run and deploy
 
-Use Node 24, npm ci, then npm run dev for the React frontend. Configure VITE_API_URL with the absolute HTTPS API address ending in /api before building. For GitHub Pages run npm run build -- --base=/pixel-app-builder/ and publish only dist and a .nojekyll file to gh-pages. Fragment navigation supports direct links and refreshes.
+Use Node 24, npm ci, then npm run dev for the React frontend. Configure VITE_API_URL with the absolute HTTPS API address ending in /api before building. For GitHub Pages run npm run build -- --base=./ and publish only dist and a .nojekyll file to gh-pages. Fragment navigation supports direct links and refreshes.
 
 Deploy service/api.mjs and worker/run.mjs as separate long-running processes on a maintained Linux server. Run npm run api and npm run worker with the settings in .env.example exported into their environments. Place a TLS reverse proxy in front of the loopback API, set WEB_ORIGIN to the frontend origin, limit request bodies to 6 MiB and apply per-client rate limits at the proxy. The API also caps submissions by socket address and limits the live queue. Use one worker, a dedicated unprivileged OS user, bounded CPU, memory and disk, and private shared DATA_DIR on local disk. SQLite holds only temporary build jobs and rate limits. Do not serve DATA_DIR as static files. Isolate worker execution from public traffic. Permit outbound public HTTPS for the website validator and configured enquiry delivery.
 
