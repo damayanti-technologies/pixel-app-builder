@@ -30,30 +30,30 @@ function Demo() {
   return (
     <div
       className="demo"
-      aria-label="A sample Trail Guide website and its Android app"
+      aria-label="A sample Pixel & Possibility website and its Android app"
     >
       <div className="desk">
-        <small>● ● ●　　Trail Guide</small>
+        <small>● ● ●　　Pixel &amp; Possibility</small>
         <div className="photo">
-          <span>TRAIL GUIDE</span>
+          <span>PIXEL &amp; POSSIBILITY</span>
           <strong>
-            Find your
+            Create without
             <br />
-            next hike.
+            limits.
           </strong>
         </div>
       </div>
       <div className="phone">
         <small>9:41　 ▰</small>
         <div className="photo">
-          <span>TRAIL GUIDE</span>
+          <span>PIXEL &amp; POSSIBILITY</span>
           <strong>
-            Find your
+            Create without
             <br />
-            next hike.
+            limits.
           </strong>
         </div>
-        <b>Explore trails</b>
+        <b>Publish My App</b>
       </div>
       <div className="caption">
         Website <em>→</em> Android app
