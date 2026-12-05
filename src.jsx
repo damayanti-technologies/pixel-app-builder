@@ -81,7 +81,7 @@ function Home() {
   );
 }
 
-function Field({ label, required = true, ...props }) {
+function Field({ label, required = false, ...props }) {
   return (
     <label>
       {label}
@@ -179,13 +179,11 @@ function PublishApp() {
           label="Phone / WhatsApp Number"
           name="phone"
           type="tel"
-          minLength="6"
           maxLength="35"
         />
         <Field label="App Name" name="appName" maxLength="100" />
         <Field
-          required={false}
-          label="Website URL (optional)"
+          label="Website URL"
           type="url"
           name="website"
           placeholder="https://example.com"
@@ -194,8 +192,6 @@ function PublishApp() {
           App Details / Requirements
           <textarea
             name="details"
-            required
-            minLength="10"
             maxLength="5000"
             placeholder="Describe your app, target audience, or any features you need..."
           />
