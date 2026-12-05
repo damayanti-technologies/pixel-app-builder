@@ -80,30 +80,30 @@ function Demo() {
   return (
     <div
       className="demo"
-      aria-label="A sample Alpine Journal website and its Android app"
+      aria-label="A sample Trail Guide website and its Android app"
     >
       <div className="desk">
-        <small>● ● ●　　alpine.journal</small>
+        <small>● ● ●　　Trail Guide</small>
         <div className="photo">
-          <span>ALPINE JOURNAL</span>
+          <span>TRAIL GUIDE</span>
           <strong>
-            Into the
+            Find your
             <br />
-            alpine.
+            next hike.
           </strong>
         </div>
       </div>
       <div className="phone">
         <small>9:41　 ▰</small>
         <div className="photo">
-          <span>FIELD JOURNAL</span>
+          <span>TRAIL GUIDE</span>
           <strong>
-            Into the
+            Find your
             <br />
-            alpine.
+            next hike.
           </strong>
         </div>
-        <b>Above the treeline</b>
+        <b>Explore trails</b>
       </div>
       <div className="caption">
         Website <em>→</em> Android app
@@ -126,7 +126,7 @@ function Home() {
           </p>
           <Button to="build">Build My App</Button>{" "}
           <Button to="custom" secondary>
-            Request a Custom App
+            Publish My App for Free
           </Button>
         </div>
         <Demo />
