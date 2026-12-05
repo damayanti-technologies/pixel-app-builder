@@ -67,7 +67,7 @@ function Home() {
     <>
       <section className="hero">
         <div>
-          <p className="eyebrow">PIXEL &amp; POTENTIAL</p>
+          <p className="eyebrow">PIXEL &amp; POSSIBILITY</p>
           <h1>
             Publish Your <em>Android App.</em>
           </h1>
@@ -82,7 +82,7 @@ function Home() {
       <section className="bio-card" aria-label="About Pixel App Builder">
         <div className="bio-head">
           <p className="eyebrow">BIO &amp; STUDIO</p>
-          <h2>Pixel &amp; Potential · Damayanti Technologies</h2>
+          <h2>Pixel &amp; Possibility · Damayanti Technologies</h2>
         </div>
         <p>
           We help creators, startups, and businesses turn websites and ideas

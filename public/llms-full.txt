@@ -2,12 +2,12 @@
 
 ## Identity & Bio
 - **Name**: Pixel App Builder
-- **Brand**: Pixel & Potential
+- **Brand**: Pixel & Possibility
 - **Company**: Damayanti Technologies
 - **Contact**: damayanti.technologies@gmail.com
 - **URL**: https://damayanti-technologies.github.io/pixel-app-builder/
 
-Damayanti Technologies (Pixel & Potential) helps creators, startups, and businesses turn their websites or ideas into polished Android applications and publish them smoothly with direct, human support.
+Damayanti Technologies (Pixel & Possibility) helps creators, startups, and businesses turn their websites or ideas into polished Android applications and publish them smoothly with direct, human support.
 
 ## Services
 ### Publish My App (`#publish`)

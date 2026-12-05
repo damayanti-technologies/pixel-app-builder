@@ -2,7 +2,7 @@
 
 [Open the website](https://damayanti-technologies.github.io/pixel-app-builder/)
 
-Simple static website for Pixel & Potential (Damayanti Technologies) where users can view publishing details and submit their app information directly to `damayanti.technologies@gmail.com`.
+Simple static website for Pixel & Possibility (Damayanti Technologies) where users can view publishing details and submit their app information directly to `damayanti.technologies@gmail.com`.
 
 ## Run and deploy
 
