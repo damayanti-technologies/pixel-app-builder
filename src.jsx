@@ -64,20 +64,43 @@ function Demo() {
 
 function Home() {
   return (
-    <section className="hero">
-      <div>
-        <p className="eyebrow">PIXEL &amp; POTENTIAL</p>
-        <h1>
-          Publish Your <em>Android App.</em>
-        </h1>
+    <>
+      <section className="hero">
+        <div>
+          <p className="eyebrow">PIXEL &amp; POTENTIAL</p>
+          <h1>
+            Publish Your <em>Android App.</em>
+          </h1>
+          <p>
+            Share your app details with us and our team will handle the rest and
+            contact you directly.
+          </p>
+          <Button to="publish">Publish My App</Button>
+        </div>
+        <Demo />
+      </section>
+      <section className="bio-card" aria-label="About Pixel App Builder">
+        <div className="bio-head">
+          <p className="eyebrow">BIO &amp; STUDIO</p>
+          <h2>Pixel &amp; Potential · Damayanti Technologies</h2>
+        </div>
         <p>
-          Share your app details with us and our team will handle the rest and
-          contact you directly.
+          We help creators, startups, and businesses turn websites and ideas
+          into polished, store-ready Android apps. From packaging and release
+          signing to publishing guidance, every project is handled personally by
+          our team.
         </p>
-        <Button to="publish">Publish My App</Button>
-      </div>
-      <Demo />
-    </section>
+        <div className="bio-meta">
+          <span>
+            Direct Contact:{" "}
+            <a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
+          </span>
+          <Button to="publish" secondary>
+            Get Started
+          </Button>
+        </div>
+      </section>
+    </>
   );
 }
 
