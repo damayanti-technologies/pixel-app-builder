@@ -4,34 +4,9 @@ import "./style.css";
 
 const CONTACT_EMAIL = "damayanti.technologies@gmail.com";
 const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
-const api = import.meta.env.VITE_API_URL;
-
-async function request(path, options = {}) {
-  if (!api) {
-    throw Error(
-      "Direct APK generation is handled by our team right now. Please use Publish My App to submit your URL.",
-    );
-  }
-  const r = await fetch(api + path, options);
-  if (!r.ok) {
-    throw Error(
-      (await r.json().catch(() => ({}))).error ||
-        "Request unavailable. Try again later.",
-    );
-  }
-  return r;
-}
-
-const post = (path, v) =>
-  request(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(v),
-  }).then((r) => r.json());
 
 const links = [
   ["Home", "home"],
-  ["Create APK", "build"],
   ["Publish My App", "publish"],
 ];
 
@@ -93,16 +68,13 @@ function Home() {
       <div>
         <p className="eyebrow">PIXEL &amp; POTENTIAL</p>
         <h1>
-          Turn Your Website Into an <em>Android App.</em>
+          Publish Your <em>Android App.</em>
         </h1>
         <p>
-          Create your Android APK or submit your app details to publish it with
-          us. Simple, fast, and handled directly by our team.
+          Share your app details with us and our team will handle the rest and
+          contact you directly.
         </p>
-        <Button to="publish">Publish My App</Button>{" "}
-        <Button to="build" secondary>
-          Create APK
-        </Button>
+        <Button to="publish">Publish My App</Button>
       </div>
       <Demo />
     </section>
@@ -245,139 +217,6 @@ function PublishApp() {
   );
 }
 
-function Builder() {
-  const [url, setUrl] = useState("");
-  const [msg, setMsg] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [job, setJob] = useState(null);
-  const [result, setResult] = useState(null);
-
-  useEffect(() => {
-    if (!job) return;
-    let active = true;
-    let t;
-    async function poll() {
-      try {
-        const r = await (
-          await request("/jobs/" + job.id, {
-            headers: { Authorization: job.token },
-          })
-        ).json();
-        if (!active) return;
-        setResult(r);
-        if (!["Ready to download", "Build failed"].includes(r.state)) {
-          t = setTimeout(poll, 2000);
-        }
-      } catch (e) {
-        if (active) {
-          setMsg(e.message);
-          t = setTimeout(poll, 5000);
-        }
-      }
-    }
-    poll();
-    return () => {
-      active = false;
-      clearTimeout(t);
-    };
-  }, [job]);
-
-  return (
-    <section className="panel">
-      <h1>Create APK</h1>
-      <p>Enter your HTTPS website URL to generate an Android APK.</p>
-      {!job && (
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setBusy(true);
-            setMsg("");
-            try {
-              if (new URL(url).protocol !== "https:") {
-                throw Error("Enter an HTTPS website URL.");
-              }
-              setJob(await post("/jobs", { url }));
-            } catch (error) {
-              setMsg(error.message);
-            } finally {
-              setBusy(false);
-            }
-          }}
-        >
-          <Field
-            label="Website URL"
-            type="url"
-            placeholder="https://example.com"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-          />
-          <button disabled={busy}>
-            {busy ? "Validating website…" : "Generate APK"}
-          </button>{" "}
-          <Button to="publish" secondary>
-            Publish My App Instead
-          </Button>
-        </form>
-      )}
-      {job && (
-        <div>
-          <h2>
-            {result?.state === "Ready to download"
-              ? "Your Android App Is Ready!"
-              : result?.state || "Request received"}
-          </h2>
-          <p>
-            {result?.name} · {result?.packageId}
-          </p>
-          {result?.size > 0 && (
-            <>
-              <p>
-                {(result.size / 1024).toFixed(0)} KiB · Download available for
-                24 hours
-              </p>
-              <button
-                onClick={async () => {
-                  try {
-                    const blob = await (
-                      await request("/jobs/" + job.id + "/download", {
-                        headers: { Authorization: job.token },
-                      })
-                    ).blob();
-                    const a = document.createElement("a");
-                    a.href = URL.createObjectURL(blob);
-                    a.download = result.packageId + ".apk";
-                    a.click();
-                    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-                  } catch (x) {
-                    setMsg(x.message);
-                  }
-                }}
-              >
-                Download APK
-              </button>
-            </>
-          )}
-          {result?.state === "Build failed" && (
-            <button
-              onClick={() => {
-                setJob(null);
-                setResult(null);
-              }}
-            >
-              Edit and retry
-            </button>
-          )}
-        </div>
-      )}
-      {msg && (
-        <p role="status" className="notice">
-          {msg}
-        </p>
-      )}
-    </section>
-  );
-}
-
 function App() {
   const [route, setRoute] = useState(location.hash.slice(1) || "home");
 
@@ -405,13 +244,7 @@ function App() {
         <Button to="publish">Publish My App</Button>
       </header>
       <main>
-        {route === "build" ? (
-          <Builder />
-        ) : route === "publish" || route === "custom" ? (
-          <PublishApp />
-        ) : (
-          <Home />
-        )}
+        {route === "publish" || route === "custom" ? <PublishApp /> : <Home />}
       </main>
       <footer>
         <Brand />

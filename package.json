@@ -4,14 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite",
-    "api": "node service/api.mjs",
-    "worker": "node worker/run.mjs"
+    "dev": "vite"
   },
   "dependencies": {
-    "express": "5.3.0",
-    "ipaddr.js": "1.9.1",
-    "sharp": "0.35.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vite": "8.4.1"
