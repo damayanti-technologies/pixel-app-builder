@@ -356,18 +356,23 @@ function PrivacyPolicy() {
         of those websites independently.
       </p>
 
-      <h2>8. Children&apos;s Privacy</h2>
+      <h2>8. Children&apos;s Privacy (Safe for All Ages)</h2>
       <p>
-        Pixel App Builder is not specifically designed to collect personal
-        information from children under the age of 13.
+        Pixel App Builder is safe for users of all ages, including children
+        under the age of 13. The application does not contain age-restricted
+        content or targeted advertising, and no personal information is required
+        to browse or use the site.
       </p>
       <p>
-        We do not knowingly collect personal information from children under 13
-        without appropriate consent where required by applicable law.
+        All submission fields are optional. If a child under 13 wishes to submit
+        an app publishing request, we encourage them to do so with a parent or
+        legal guardian, and we only collect information voluntarily provided
+        with appropriate consent where required by applicable law.
       </p>
       <p>
-        If you believe that a child has provided personal information to us,
-        please contact us so that we can take appropriate action.
+        If you are a parent or guardian and would like to review, update, or
+        request deletion of any information submitted by your child, please
+        contact us and we will take prompt action.
       </p>
 
       <h2>9. Your Privacy Rights</h2>
