@@ -334,3 +334,37 @@ button:disabled {
 .bio-meta a:not(.btn) {
   color: #6941ae;
 }
+.policy {
+  max-width: 780px;
+}
+.policy h2 {
+  font-size: 1.35rem;
+  margin: 26px 0 10px;
+}
+.policy ul {
+  color: #554f60;
+  padding-left: 22px;
+}
+.policy li {
+  margin: 6px 0;
+}
+.policy-meta {
+  background: #f6f2fc;
+  border: 1px solid #e1d7f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.policy a {
+  color: #6941ae;
+  text-decoration: underline;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  color: #554f60;
+}
+.footer-links a:hover {
+  color: #6941ae;
+}
