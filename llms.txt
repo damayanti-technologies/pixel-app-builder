@@ -1,0 +1,15 @@
+# Pixel App Builder
+
+> Pixel App Builder is an Android app publishing service by Pixel & Possibility (Damayanti Technologies).
+
+- Website: https://damayanti-technologies.github.io/pixel-app-builder/
+- Publish My App: https://damayanti-technologies.github.io/pixel-app-builder/#publish
+- Contact Email: damayanti.technologies@gmail.com
+- Organization: Damayanti Technologies / Pixel & Possibility
+
+## Overview
+Visitors can open Pixel App Builder, click **Publish My App**, review what is included, and submit their app details directly to `damayanti.technologies@gmail.com` for personal follow-up and publishing support.
+
+## Full Documentation
+- [Full AI Context](https://damayanti-technologies.github.io/pixel-app-builder/llms-full.txt)
+- [Sitemap](https://damayanti-technologies.github.io/pixel-app-builder/sitemap.xml)

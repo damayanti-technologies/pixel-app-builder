@@ -1,0 +1,16 @@
+{
+  "name": "Pixel App Builder",
+  "short_name": "Pixel App Builder",
+  "description": "Publish your Android app with Pixel App Builder by Damayanti Technologies.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf8ff",
+  "theme_color": "#6941ae",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
