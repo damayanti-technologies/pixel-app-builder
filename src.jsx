@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import "./style.css";
 
 const CONTACT_EMAIL = "damayanti.technologies@gmail.com";
-const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 const links = [
   ["Home", "home"],
@@ -117,69 +116,51 @@ function Field({ label, required = false, ...props }) {
 
 function PublishApp() {
   const [status, setStatus] = useState({ type: "", text: "" });
-  const [busy, setBusy] = useState(false);
-  const [fallbackMailto, setFallbackMailto] = useState("");
+  const [mailtoUrl, setMailtoUrl] = useState("");
+  const [copiedText, setCopiedText] = useState("");
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form));
-    setBusy(true);
-    setStatus({ type: "", text: "" });
-    setFallbackMailto("");
 
     const subject = `Publish My App: ${data.appName || "New Request"}`;
     const bodyText = [
-      `Full Name: ${data.name}`,
-      `Email: ${data.email}`,
-      `Phone: ${data.phone}`,
-      `App Name: ${data.appName}`,
+      "Hello Damayanti Technologies / Pixel App Builder Team,",
+      "",
+      "I would like to publish my app. Here are my details:",
+      "",
+      `Full Name: ${data.name || "Not provided"}`,
+      `Email: ${data.email || "Not provided"}`,
+      `Phone: ${data.phone || "Not provided"}`,
+      `App Name: ${data.appName || "Not provided"}`,
       `Website URL: ${data.website || "Not provided"}`,
-      `Details:\n${data.details}`,
+      `Details:\n${data.details || "Not provided"}`,
     ].join("\n");
 
-    const payload = {
-      _subject: subject,
-      _template: "table",
-      _captcha: "false",
-      name: data.name || "Not provided",
-      email: data.email || "Not provided",
-      phone: data.phone || "Not provided",
-      appName: data.appName || "Not provided",
-      website: data.website || "Not provided",
-      details: data.details || "Not provided",
-    };
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((data.email || "").trim())) {
-      payload._replyto = data.email.trim();
-    }
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+    setMailtoUrl(mailto);
+    setCopiedText(bodyText);
+    setStatus({
+      type: "ok",
+      text: `Opening your email app to send your details to ${CONTACT_EMAIL}.`,
+    });
+    window.location.href = mailto;
+  }
 
+  async function handleCopy() {
+    if (!copiedText) return;
     try {
-      const res = await fetch(FORMSUBMIT_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      const result = await res.json().catch(() => ({}));
-      if (!res.ok || result.success === "false") {
-        throw Error(result.message || "Could not send request.");
-      }
+      await navigator.clipboard.writeText(copiedText);
       setStatus({
         type: "ok",
-        text: `Submitted! Your app details have been sent to ${CONTACT_EMAIL}. We will contact you soon.`,
+        text: `Details copied! Paste and send them to ${CONTACT_EMAIL}.`,
       });
-      form.reset();
     } catch {
-      const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-      setFallbackMailto(mailto);
       setStatus({
         type: "err",
-        text: "Automatic submission could not connect right now. Use the email button below to send your details directly.",
+        text: `Please email your details directly to ${CONTACT_EMAIL}.`,
       });
-    } finally {
-      setBusy(false);
     }
   }
 
@@ -223,7 +204,7 @@ function PublishApp() {
             placeholder="Describe your app, target audience, or any features you need..."
           />
         </label>
-        <button disabled={busy}>{busy ? "Submitting…" : "Submit"}</button>
+        <button type="submit">Submit</button>
       </form>
 
       {status.text && (
@@ -231,10 +212,15 @@ function PublishApp() {
           {status.text}
         </p>
       )}
-      {fallbackMailto && (
-        <a className="btn" href={fallbackMailto}>
-          Send via Email App
-        </a>
+      {mailtoUrl && (
+        <div className="footer-links">
+          <a className="btn" href={mailtoUrl}>
+            Open Email App
+          </a>
+          <button type="button" className="light" onClick={handleCopy}>
+            Copy Details
+          </button>
+        </div>
       )}
     </section>
   );
