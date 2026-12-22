@@ -138,6 +138,21 @@ function PublishApp() {
       `Details:\n${data.details}`,
     ].join("\n");
 
+    const payload = {
+      _subject: subject,
+      _template: "table",
+      _captcha: "false",
+      name: data.name || "Not provided",
+      email: data.email || "Not provided",
+      phone: data.phone || "Not provided",
+      appName: data.appName || "Not provided",
+      website: data.website || "Not provided",
+      details: data.details || "Not provided",
+    };
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((data.email || "").trim())) {
+      payload._replyto = data.email.trim();
+    }
+
     try {
       const res = await fetch(FORMSUBMIT_URL, {
         method: "POST",
@@ -145,18 +160,7 @@ function PublishApp() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          _subject: subject,
-          _template: "table",
-          _captcha: "false",
-          _replyto: data.email,
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          appName: data.appName,
-          website: data.website || "Not provided",
-          details: data.details,
-        }),
+        body: JSON.stringify(payload),
       });
       const result = await res.json().catch(() => ({}));
       if (!res.ok || result.success === "false") {
@@ -197,19 +201,18 @@ function PublishApp() {
         </ul>
       </div>
 
-      <form onSubmit={handleSubmit}>
-        <Field label="Full Name" name="name" maxLength="100" />
-        <Field label="Email Address" name="email" type="email" />
+      <form noValidate onSubmit={handleSubmit}>
+        <Field label="Full Name" name="name" />
+        <Field label="Email Address" name="email" type="text" />
         <Field
           label="Phone / WhatsApp Number"
           name="phone"
-          type="tel"
-          maxLength="35"
+          type="text"
         />
-        <Field label="App Name" name="appName" maxLength="100" />
+        <Field label="App Name" name="appName" />
         <Field
           label="Website URL"
-          type="url"
+          type="text"
           name="website"
           placeholder="https://example.com"
         />
@@ -217,7 +220,6 @@ function PublishApp() {
           App Details / Requirements
           <textarea
             name="details"
-            maxLength="5000"
             placeholder="Describe your app, target audience, or any features you need..."
           />
         </label>
@@ -466,7 +468,7 @@ function DeleteAccount() {
         </ul>
       </div>
 
-      <form onSubmit={handleDeleteClick}>
+      <form noValidate onSubmit={handleDeleteClick}>
         <Field
           label="Full Name"
           name="name"
@@ -477,7 +479,7 @@ function DeleteAccount() {
         <Field
           label="Email Address"
           name="email"
-          type="email"
+          type="text"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
