@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://damayanti-technologies.github.io/pixel-app-builder/sitemap.xml

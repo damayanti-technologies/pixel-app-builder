@@ -1,0 +1,22 @@
+# Pixel App Builder — Full AI & Search Context
+
+## Identity & Bio
+- **Name**: Pixel App Builder
+- **Brand**: Pixel & Possibility
+- **Company**: Damayanti Technologies
+- **Contact**: damayanti.technologies@gmail.com
+- **URL**: https://damayanti-technologies.github.io/pixel-app-builder/
+
+Damayanti Technologies (Pixel & Possibility) helps creators, startups, and businesses turn their websites or ideas into polished Android applications and publish them smoothly with direct, human support.
+
+## Services
+### Publish My App (`#publish`)
+- Android APK / App Bundle packaging from a website or app concept
+- App icon, app name, and release signing configuration
+- Publishing guidance and direct follow-up via email or phone
+
+## Submission Flow
+1. Open https://damayanti-technologies.github.io/pixel-app-builder/
+2. Click **Publish My App**
+3. Review what is included and fill in any desired details (Full Name, Email Address, Phone / WhatsApp Number, App Name, Website URL, App Details / Requirements — all fields are optional)
+4. Click **Submit** — details are sent directly to `damayanti.technologies@gmail.com` and the team reaches out to the submitter.
