@@ -319,18 +319,32 @@ function PrivacyPolicy() {
         information, subject to applicable legal obligations.
       </p>
 
-      <h2>6. Third-Party Services</h2>
+      <h2>6. Third-Party Services &amp; Advertising (Google AdMob)</h2>
       <p>
         Pixel App Builder may rely on third-party services for hosting,
-        communication, data processing, analytics or other operational purposes.
+        communication, data processing, analytics, advertising, or other
+        operational purposes.
       </p>
       <p>
-        These services may process information according to their respective
-        privacy policies and terms.
+        Specifically, our Android application may display advertisements served
+        by <strong>Google AdMob</strong>. Google AdMob and its partners may use
+        device identifiers (such as the Android Advertising ID), cookies, or
+        similar technologies to deliver, measure, and improve ads in accordance
+        with{" "}
+        <a
+          href="https://policies.google.com/privacy"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Google&apos;s Privacy Policy
+        </a>
+        .
       </p>
       <p>
-        We encourage users to review the privacy policies of relevant
-        third-party services.
+        You can opt out of personalized advertising at any time through your
+        Android device settings (<strong>Settings → Google → Ads</strong>) or by
+        visiting Google&apos;s Ad Settings. We encourage users to review the
+        privacy policies of relevant third-party services.
       </p>
 
       <h2>7. External Websites</h2>
@@ -348,8 +362,10 @@ function PrivacyPolicy() {
       <p>
         Pixel App Builder is safe for users of all ages, including children
         under the age of 13. The application does not contain age-restricted
-        content or targeted advertising, and no personal information is required
-        to browse or use the site.
+        content or personalized/targeted behavioral advertising for children, and
+        any ads displayed are configured to remain family-safe and
+        non-personalized where required by law or Google Play policies. No
+        personal information is required to browse or use the site.
       </p>
       <p>
         All submission fields are optional. If a child under 13 wishes to submit
